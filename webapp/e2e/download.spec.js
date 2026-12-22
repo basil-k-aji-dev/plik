@@ -417,25 +417,17 @@ test.describe('Add files', () => {
         await expect(page.getByRole('link', { name: 'second.txt' })).toBeVisible({ timeout: 5_000 })
     })
 
-    test('duplicate file names are skipped', async ({ page }) => {
-        await uploadTestFile(page, 'unique.txt', 'unique content')
+    test('refuses a file with the name of an uploaded file', async ({ page }) => {
+        await uploadTestFile(page, 'notes.txt', 'first')
 
-        // Try adding a file with the same name
-        const input = page.locator('input[type="file"]')
-        await input.setInputFiles({
-            name: 'unique.txt',
+        await page.locator('input[type="file"]').setInputFiles({
+            name: 'notes.txt',
             mimeType: 'text/plain',
-            buffer: Buffer.from('duplicate content'),
+            buffer: Buffer.from('second'),
         })
 
-        // The app should reject the duplicate — wait for any warning/toast
-        // or verify the pending file count stays at 0
-        await page.waitForTimeout(1_000)
-
-        // Verify there's no pending file row (only the existing uploaded file)
-        // The file should still just be in the uploaded list, no new pending items
-        const pendingItems = page.locator('.pending-upload, [class*="pending"]')
-        await expect(pendingItems).toHaveCount(0)
+        await expect(page.getByText('A file named "notes.txt" is already in this upload')).toBeVisible()
+        await expect(page.getByText('file to add')).toHaveCount(0)
     })
 
     test('Add Files hidden for streaming uploads', async ({ page, withConfig }) => {

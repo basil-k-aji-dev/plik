@@ -56,6 +56,50 @@ test.describe('Upload flow', () => {
         await expect(page.getByText('c.txt')).toBeVisible()
     })
 
+    test('refuses two files with the same name', async ({ page }) => {
+        await page.goto('/')
+        await page.waitForLoadState('networkidle')
+
+        const input = page.locator('input[type="file"]')
+        await input.setInputFiles([
+            { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('first') },
+            { name: 'other.txt', mimeType: 'text/plain', buffer: Buffer.from('other') },
+        ])
+        const error = page.getByText('A file named "notes.txt" is already in this upload')
+        await expect(error).toHaveCount(0)
+
+        // Choosing a file with the same name
+        await input.setInputFiles({ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('second') })
+        await expect(error).toBeVisible()
+        await expect(page.getByText('2 files selected')).toBeVisible()
+        await error.locator('..').getByRole('button').click()
+        await expect(error).toHaveCount(0)
+
+        // Renaming a file to a name already in the list
+        const names = page.locator('[contenteditable="true"]')
+        await names.nth(1).fill('notes.txt')
+        await names.nth(1).press('Enter')
+        await expect(error).toBeVisible()
+        await expect(names).toHaveText(['notes.txt', 'other.txt'])
+    })
+
+    test('keeps the pasted text when its file name is taken', async ({ page }) => {
+        await page.goto('/')
+        await page.waitForLoadState('networkidle')
+
+        const input = page.locator('input[type="file"]')
+        await input.setInputFiles({ name: 'paste.txt', mimeType: 'text/plain', buffer: Buffer.from('first') })
+
+        await page.getByText('Paste text').click()
+        const editor = page.locator('.cm-content, textarea').first()
+        await editor.fill('some text')
+        await page.getByPlaceholder('paste.txt').fill('paste.txt')
+        await page.getByRole('button', { name: /^Add$/i }).click()
+
+        await expect(page.getByText('A file named "paste.txt" is already in this upload')).toBeVisible()
+        await expect(editor).toHaveText('some text')
+    })
+
     test('text paste mode creates a file', async ({ page }) => {
         await page.goto('/')
         await page.waitForLoadState('networkidle')

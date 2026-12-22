@@ -69,6 +69,21 @@ func TestMaxFilePerUploadCreate(t *testing.T) {
 	require.Contains(t, err.Error(), "too many files", "invalid error message")
 }
 
+func TestDuplicateFileName(t *testing.T) {
+	ps, pc := newPlikServerAndClient()
+	defer shutdown(ps)
+
+	err := startWithClient(ps, pc)
+	require.NoError(t, err, "unable to start plik server")
+
+	upload := pc.NewUpload()
+	upload.AddFileFromReader("filename", bytes.NewBufferString("data"))
+	upload.AddFileFromReader("filename", bytes.NewBufferString("data"))
+	err = upload.Upload()
+	require.ErrorContains(t, err, `two files are named "filename"`)
+	require.Nil(t, upload.Metadata(), "upload should not have been created")
+}
+
 func TestMaxFilePerUploadAdd(t *testing.T) {
 	ps, pc := newPlikServerAndClient()
 	defer shutdown(ps)

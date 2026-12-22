@@ -368,6 +368,44 @@ func TestAddFileTooManyFiles(t *testing.T) {
 	context.TestBadRequest(t, rr, "maximum number file per upload reached")
 }
 
+// Removed and deleted files free their name
+func TestAddFileWithDuplicateFilename(t *testing.T) {
+	for status, taken := range map[string]bool{
+		common.FileMissing:   true,
+		common.FileUploading: true,
+		common.FileUploaded:  true,
+		common.FileRemoved:   false,
+		common.FileDeleted:   false,
+	} {
+		t.Run(status, func(t *testing.T) {
+			ctx := newTestingContext(common.NewConfiguration())
+
+			upload := &common.Upload{IsAdmin: true}
+			file := upload.NewFile()
+			file.Name = "notes.txt"
+			file.Status = status
+			createTestUpload(t, ctx, upload)
+			ctx.SetFile(nil)
+
+			reader, contentType, err := getMultipartFormData("notes.txt", bytes.NewBufferString(content))
+			require.NoError(t, err, "unable get multipart form data")
+
+			req, err := http.NewRequest("POST", "/file/"+upload.ID, reader)
+			require.NoError(t, err, "unable to create new request")
+			req.Header.Set("Content-Type", contentType)
+
+			rr := ctx.NewRecorder(req)
+			AddFile(ctx, rr, req)
+
+			if taken {
+				context.TestBadRequest(t, rr, `two files are named "notes.txt"`)
+			} else {
+				context.TestOK(t, rr)
+			}
+		})
+	}
+}
+
 func TestAddFileWithFilenameTooLong(t *testing.T) {
 	ctx := newTestingContext(common.NewConfiguration())
 

@@ -76,13 +76,13 @@ func AddFile(ctx *context.Context, resp http.ResponseWriter, req *http.Request) 
 	// Get file from context
 	file := ctx.GetFile()
 	if file == nil {
-		count, err := ctx.GetMetadataBackend().CountUploadFiles(upload.ID)
+		upload.Files, err = ctx.GetMetadataBackend().GetFiles(upload.ID)
 		if err != nil {
-			ctx.InternalServerError("unable get upload file count", err)
+			ctx.InternalServerError("unable to get upload files", err)
 			return
 		}
 
-		if count >= config.MaxFilePerUpload {
+		if len(upload.Files) >= config.MaxFilePerUpload {
 			// TODO there is a slight race condition here
 			// THIS SHOULD BE A DB CONSTRAINT
 			ctx.BadRequest("maximum number file per upload reached, limit is %d", config.MaxFilePerUpload)

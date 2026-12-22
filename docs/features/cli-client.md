@@ -126,6 +126,8 @@ Upload with expiration:
 plik --ttl 24h document.pdf
 ```
 
+File names must be different within an upload, so `plik a/notes.txt b/notes.txt` is refused before anything is sent.
+
 ## Quick Upload with curl
 
 No CLI needed — upload with a single curl command:

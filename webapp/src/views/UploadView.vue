@@ -111,6 +111,7 @@ function onLanguageDetected({ extension }) {
 
 function addTextAsFile() {
   if (!textContent.value.trim()) return
+  if (!checkFileName(textFilename.value || 'paste.txt')) return // Keep the text
   const blob = new Blob([textContent.value], { type: 'text/plain' })
   const file = new File([blob], textFilename.value || 'paste.txt', { type: 'text/plain' })
   addFiles([file])
@@ -123,8 +124,14 @@ function triggerFileSelect() {
   fileInput.value?.click()
 }
 
+// Returns false and shows an error if another file of the list already has this name
+function checkFileName(name, reference) {
+  const taken = files.value.some(f => f.fileName === name && f.reference !== reference)
+  if (taken) uploadError.value = $t('common.fileNameTaken', { name })
+  return !taken
+}
+
 function addFiles(rawFiles) {
-  const existingNames = new Set(files.value.map(f => f.fileName))
   for (const file of rawFiles) {
     // Check max file size (user-specific or server default)
     const maxSize = effectiveMaxFileSize.value
@@ -132,9 +139,7 @@ function addFiles(rawFiles) {
       uploadError.value = `File "${file.name}" is too big (${humanReadableSize(file.size)}). Max: ${humanReadableSize(maxSize)}`
       continue
     }
-    // Skip duplicates
-    if (existingNames.has(file.name)) continue
-    existingNames.add(file.name)
+    if (!checkFileName(file.name)) continue
 
     files.value.push({
       reference: generateRef(),
@@ -209,7 +214,7 @@ function removeLocalFile(file) {
 
 function updateFileName(file, newName) {
   const f = files.value.find(fl => fl.reference === file.reference)
-  if (f && newName) f.fileName = newName
+  if (f && newName && checkFileName(newName, f.reference)) f.fileName = newName
 }
 
 function buildUploadParams() {

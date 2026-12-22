@@ -44,6 +44,7 @@ function onNameInput(e) {
     e.target.textContent = name
   }
   emit('update-name', name)
+  e.target.textContent = props.file.fileName // Unchanged if the new name was refused
 }
 
 function onNameKeydown(e) {
