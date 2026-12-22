@@ -1,0 +1,45 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: root-gg
+Label: Plik
+Suite: stable
+Codename: stable
+Architectures: amd64 arm64 armhf i386 
+Components: main
+Description: Plik APT repository
+Date: Tue, 22 Dec 2026 16:24:01 +0000
+MD5Sum:
+ 1c7d6ecc7e8495ec37566310981b1b04 662 main/binary-armhf/Packages.gz
+ 87d922ac5d6b79a2f43d26e29524f629 1223 main/binary-armhf/Packages
+ 0a67bca8a80278260332a5509c2c5f65 665 main/binary-i386/Packages.gz
+ 3f4cdc91816c519ef4ba751aaed99947 1219 main/binary-i386/Packages
+ 430d4840ee9d501cadc43dfc1435b789 662 main/binary-arm64/Packages.gz
+ 542c2b38f3434f7c0573b62ba7946abb 1223 main/binary-arm64/Packages
+ 3e1528f16814c0e9cf8b38d55cc0ff3e 664 main/binary-amd64/Packages.gz
+ fac499aad756f46de0be43348633bace 1223 main/binary-amd64/Packages
+SHA256:
+ 892e3a67c40bdb7e991c1cfe7d60289fd24a5782b66cb41576398e4586d03cf1 662 main/binary-armhf/Packages.gz
+ 817d69d1139a058e09d30acc7effd523ee7b0c1aa0cc2bce859f38a4b95e2644 1223 main/binary-armhf/Packages
+ b72efce273455927bcfc0b37bceeae56840e497fcb62437223fbdf249a7151ba 665 main/binary-i386/Packages.gz
+ d01835f4f2033e698b4bd2433fd70669dd2defbebc1e38b320af55c0f3e9f1f6 1219 main/binary-i386/Packages
+ bc8dad0f04a525fd2e7d394758959119a4da8f2011635573b3a8dca98cd2a9c6 662 main/binary-arm64/Packages.gz
+ d5f5c49e602ddd4073e78c9ffe9818a6fa5ebd8c0e91e00a3c8dd431b4568c24 1223 main/binary-arm64/Packages
+ 71f4449232c7d053a730396b6f68c8c42d1bc841001d2ba5c36f066120792f4c 664 main/binary-amd64/Packages.gz
+ 62b852005ee34b8c56f55d3cdd1dc9e857813f46ddd7d764ec15eeb5840084e1 1223 main/binary-amd64/Packages
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEisENRfuUqhoJjkUlQt5gjO2eowAFAmsqpCIACgkQQt5gjO2e
+owBhmBAAxI+kdgSWS5nK7gBhET+P5ZaXA7lXX4r4hAkkJViSYhmPmBjcrZvMK7XI
+pjajdnjZ9N5xsx7SJdgqTsAj7fr5pXDO1mRDIOHbW4hTypQzVH1Orfw8VlFNXzZw
+tToSb+1Z9g+RwV4gJOmDSDnBnXhgNcjkKcw396DzI6ZcKQ6IuaOuJpBExmLzagDA
+YS/rbs3l6Y8KCd8RqaivaeESVUlvu9EfpN2z3IJH/uAP2ATHS0uzRUiduASqq/vw
+nU5NOxvoUkdGdSMqRKwkwUMOAjZ6hbke5iVWg+/h5jBX1LaVP9A77v25PO8xMwGv
+honfOgyrTP/u1+bDshmw5s8RAisCLulO/Ux6BHkHGNw0dlysjk1/zQLYNLmZicX2
+vvHHkLpeTNW6ZhbB7+bXkiVUR4gozzo2IPN4VXp2aMTAEtsSZHHPmuIdYlFoYVlt
+xqsXPsNz5YcZknMtMxMJ7xVQUMar5/MN492XRBeUjJ/itl7epj1toBCewdkkTB4R
+FJp5u5fDSkQ8EJycIHm8lAd0vAvjcgtXbzysuNvzt7mTLcQJEoYxVcxzjEL0BR5Q
+K6T9vP+4iBQYlW1EYIm32kMQ08ud26QN4VMr8dniAnZfdZBsgzrtAMdfzq4QpbgL
+CeDB4uqf6LcXhYcAWNZTFUHHXHMok7eqCh6XgOaEf4wVV5/e9HE=
+=W2wG
+-----END PGP SIGNATURE-----
